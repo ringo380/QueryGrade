@@ -184,7 +184,7 @@ class DatabaseIntrospector:
                     # Best-effort planner statistics: number-of-distinct-values
                     # per column and the last stats-refresh time. Both degrade
                     # to absent (None / unset) on backends or permission sets
-                    # that can't report them — never raises.
+                    # that can't report them - never raises.
                     ndv = self._get_column_ndv(cursor, table_name)
                     if ndv:
                         for col in table.columns:
@@ -334,7 +334,7 @@ class DatabaseIntrospector:
         or ``None`` when the backend reports it but can't quantify. Columns
         absent from the result simply have no NDV known.
 
-        * PostgreSQL: ``pg_stats.n_distinct`` — positive = absolute estimate;
+        * PostgreSQL: ``pg_stats.n_distinct`` - positive = absolute estimate;
           negative = fraction of row_count (PG convention), which we convert.
         * MySQL: ``information_schema.STATISTICS.CARDINALITY`` for the leading
           column of each index (the only place MySQL exposes per-column NDV).
@@ -387,7 +387,7 @@ class DatabaseIntrospector:
 
         * PostgreSQL: ``pg_stat_user_tables.last_analyze`` (manual ANALYZE),
           coalesced with ``last_autoanalyze``.
-        * MySQL (InnoDB): ``mysql.innodb_table_stats.last_update`` — the real
+        * MySQL (InnoDB): ``mysql.innodb_table_stats.last_update`` - the real
           persistent-stats refresh time. NOT ``information_schema.tables``
           ``.update_time``, which is the last *data* write, not a stats refresh.
           If the user lacks read on ``mysql.innodb_table_stats`` this returns

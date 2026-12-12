@@ -1,12 +1,12 @@
 """
 Manual rollback to a previous ML model version, with safety guards.
 
-Issue #5 explicitly scopes this as **operator-initiated**, not automatic —
+Issue #5 explicitly scopes this as **operator-initiated**, not automatic -
 auto-rollback graduates only after the false-positive rate is proven <5%
 over a 30-day window. For now: the dashboard offers a button per active
 model, this helper validates + executes the swap.
 
-Guards (in order — first failure short-circuits):
+Guards (in order - first failure short-circuits):
 
   1. Target model must be currently ACTIVE.
   2. A prior version must exist (same model_type, lower version,

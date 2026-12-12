@@ -7,7 +7,7 @@ later PR in this stack). Each alert points at the MLModel the
 signal concerns and captures enough payload to reconstruct the
 detector reading for audit and false-positive review.
 
-The model is intentionally simple — heavy detector state stays in
+The model is intentionally simple - heavy detector state stays in
 the detector classes; this table only stores what's needed for the
 ack/dismiss/false-positive flow and the rolling FPR widget.
 """

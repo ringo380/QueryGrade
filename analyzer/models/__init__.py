@@ -30,7 +30,7 @@ from .query_models import Query, QueryAnalysis
 # User interaction models
 from .user_models import QueryFeedback, UserQueryHistory
 
-# Live database connection profiles — must stay last: connection_models imports
+# Live database connection profiles - must stay last: connection_models imports
 # analyzer.services which re-imports from this module; the names above must
 # already be bound before that chain resolves.
 from .connection_models import UserDatabaseConnection  # isort: skip

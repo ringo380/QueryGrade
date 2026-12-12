@@ -4,7 +4,7 @@ Email delivery for MLAlert rows raised by the monitor_models task.
 Single entry point: `send_alert_email(alert)`. Throttled at 4h per
 (recipient, model, alert_type) tuple via the default Django cache so a
 flapping detector doesn't pager-bomb operators. Throttling is a soft
-gate — failures (cache miss, mail backend down) fall through to a sync
+gate - failures (cache miss, mail backend down) fall through to a sync
 send rather than silently dropping the alert.
 
 Templates live in `analyzer/templates/analyzer/emails/ml_alert.{txt,html}`.
@@ -66,8 +66,8 @@ def _alert_url(alert: MLAlert) -> str:
 def send_alert_email(alert: MLAlert) -> int:
     """Send `alert` to every configured recipient that isn't currently throttled.
 
-    Returns the number of emails actually sent (0–N). Designed to be called
-    from the monitor_models task immediately after MLAlert.save() — the
+    Returns the number of emails actually sent (0-N). Designed to be called
+    from the monitor_models task immediately after MLAlert.save() - the
     sync send keeps the issue-#5 alert-response SLA honest.
     """
     recipients = _recipients()
@@ -90,7 +90,7 @@ def send_alert_email(alert: MLAlert) -> int:
 
     subject = (
         f"{SEVERITY_SUBJECT_PREFIX.get(alert.severity, '[ALERT]')} "
-        f"{alert.get_alert_type_display()} — {alert.model.name}"
+        f"{alert.get_alert_type_display()} - {alert.model.name}"
     )
 
     ctx = {
@@ -119,7 +119,7 @@ def send_alert_email(alert: MLAlert) -> int:
             sent += 1
         except Exception as exc:
             # One bad recipient shouldn't poison the rest. The MLAlert row
-            # is already persisted, so this email failure is recoverable —
+            # is already persisted, so this email failure is recoverable -
             # the dashboard surface still shows the alert.
             logger.exception(
                 "Failed to send MLAlert email to %s for alert id=%s: %s",

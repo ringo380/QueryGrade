@@ -338,7 +338,7 @@ class FeedbackLearningAdmin(admin.ModelAdmin):
 
 @admin.register(MLAlert)
 class MLAlertAdmin(admin.ModelAdmin):
-    """Admin interface for MLAlert — monitoring signals raised by the
+    """Admin interface for MLAlert - monitoring signals raised by the
     periodic monitor_models task. Acknowledge / dismiss / mark false
     positive here for ad-hoc triage; the dashboard UI offers the same
     actions in a friendlier surface."""
@@ -395,7 +395,7 @@ class MLAlertAdmin(admin.ModelAdmin):
 
     def payload_pretty(self, obj):
         if not obj.payload:
-            return "—"
+            return "-"
         return format_html("<pre>{}</pre>", json.dumps(obj.payload, indent=2))
 
     payload_pretty.short_description = "Payload"

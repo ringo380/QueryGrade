@@ -1,22 +1,22 @@
 """Schema-aware non-index insights (issue #6, scope A).
 
 A companion to ``IndexRecommender`` that surfaces *structural* and
-*statistical* problems a live schema reveals — things an index alone won't
+*statistical* problems a live schema reveals - things an index alone won't
 fix. Four insight types:
 
-1. **fk_fanout** — a JOIN follows a one-to-many foreign-key edge and the query
+1. **fk_fanout** - a JOIN follows a one-to-many foreign-key edge and the query
    has no aggregation/DISTINCT, so the result set multiplies (row fan-out).
-2. **nullable_fk** — a foreign-key column referenced by the query is nullable,
+2. **nullable_fk** - a foreign-key column referenced by the query is nullable,
    so an INNER JOIN silently drops orphan rows.
-3. **low_cardinality** — a column filtered/joined on has very few distinct
+3. **low_cardinality** - a column filtered/joined on has very few distinct
    values (real NDV from planner stats), making any index there low-selectivity.
-4. **stale_stats** — a referenced table's planner statistics are old or were
+4. **stale_stats** - a referenced table's planner statistics are old or were
    never gathered, so cost estimates (including our own HypoPG path) are
    unreliable.
 
 Design mirrors ``IndexRecommender``: a pure service taking ``(connection,
 live_schema)`` and a query string, returning a JSON-serializable result. Each
-insight is independently guarded — a failure in one never suppresses the
+insight is independently guarded - a failure in one never suppresses the
 others, and missing data yields a human-readable ``skipped`` reason rather than
 an error. Reuses ``index_recommender.extract_candidates`` for column/clause
 extraction so the two services agree on what the query touches.
@@ -84,7 +84,7 @@ class SchemaInsightResult:
 def _has_unique_index_on(table_snap: TableSnapshot, columns) -> bool:
     """True if an index on *exactly* these columns (any order-prefix match) is unique.
 
-    A primary key or an unrelated unique index does not count — the FK columns
+    A primary key or an unrelated unique index does not count - the FK columns
     themselves must be the unique key for the relationship to be one-to-one.
     """
     target = tuple(c.lower() for c in columns)

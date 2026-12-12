@@ -12,7 +12,7 @@ Configuration:
 If either is missing, ``send_ga4_event`` becomes a silent no-op so the
 codebase stays runnable in dev/test environments without analytics setup.
 
-Failures (network, 4xx, 5xx) are logged at WARNING and swallowed — analytics
+Failures (network, 4xx, 5xx) are logged at WARNING and swallowed - analytics
 must never break business logic.
 """
 

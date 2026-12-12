@@ -1,6 +1,6 @@
 /* QueryGrade Dark Theme
    Activated via html.dark class. Default: dark. Toggle persists to localStorage.
-   Palette: deep space / developer-grade — navy blacks, precise type, vivid accents.
+   Palette: deep space / developer-grade - navy blacks, precise type, vivid accents.
 
    Surface tokens (Slice C). Reusable design tokens for opt-in surfaces.
    Do not retrofit every Tailwind class; reach for these in NEW code where Tailwind
@@ -74,7 +74,7 @@ html.dark .bg-indigo-600           { background-color: #4338ca; }
 html.dark .hover\:bg-indigo-700:hover { background-color: #6366f1; }
 
 /* ─── Selected DB chip ───
-   Even warm-cream (#e7e5e0) is essentially a near-white pill on near-black —
+   Even warm-cream (#e7e5e0) is essentially a near-white pill on near-black -
    95% luminance against ~4%. Wrong for dark mode regardless of the tint.
    Switch to a subtle indigo wash + soft indigo text + inset indigo border:
    uses brand color to signal "selected" instead of brute-force luminance. */
@@ -151,13 +151,13 @@ html.dark .text-amber-900   { color: #fde68a; }
 html.dark .text-amber-950   { color: #fef3c7; }
 html.dark .border-amber-200 { border-color: rgba(217, 119, 6, 0.3); }
 
-/* ─── Grade pill backgrounds (Slice C tightened — was too uniform at 15% bg)
+/* ─── Grade pill backgrounds (Slice C tightened - was too uniform at 15% bg)
    Per-color bg opacity bumps + brighter -300 text gives each grade a distinct read
    in dark mode while preserving WCAG AA contrast. Compound selectors (.bg-X.text-Y)
    beat the generic single-class fallbacks below.                                  */
 /* PR #61: bg opacity ~halved (22-28% → 10-16%) so pills read as ambient
    indicators rather than saturated notification chips. Text colors preserved
-   for legibility — the chip becomes a quiet wash with colored text floating
+   for legibility - the chip becomes a quiet wash with colored text floating
    on near-OLED, not a glowing brand block. */
 html.dark .bg-emerald-100.text-emerald-700,
 html.dark .bg-emerald-50.text-emerald-700,
@@ -175,7 +175,7 @@ html.dark .bg-slate-100.text-slate-600    { background-color: #17181c; color: #9
 html.dark .bg-blue-50.text-blue-600,
 html.dark .bg-blue-100.text-blue-600       { background-color: rgba(37, 99, 235, 0.14); color: #93c5fd; }
 
-/* Single-class fallbacks (used outside the pill compound — e.g. icon backgrounds) */
+/* Single-class fallbacks (used outside the pill compound - e.g. icon backgrounds) */
 html.dark .bg-emerald-100   { background-color: rgba(16, 185, 129, 0.18); }
 html.dark .text-emerald-700 { color: #34d399; }
 html.dark .bg-lime-100      { background-color: rgba(101, 163, 13, 0.18); }
@@ -184,7 +184,7 @@ html.dark .bg-amber-100     { background-color: rgba(217, 119, 6, 0.18); }
 html.dark .bg-orange-100    { background-color: rgba(234, 88, 12, 0.18); }
 html.dark .text-orange-700  { color: #fb923c; }
 
-/* ─── Navbar credits pill — handled by the grade-pill compound rules above ─── */
+/* ─── Navbar credits pill - handled by the grade-pill compound rules above ─── */
 
 /* ─── Hover utility overrides ─── */
 html.dark .hover\:bg-gray-100:hover { background-color: #17181c; }
@@ -196,7 +196,7 @@ html.dark .hover\:bg-red-50:hover   { background-color: rgba(220,38,38,0.12); }
 html.dark .ring-1.ring-black        { --tw-ring-color: rgba(255,255,255,0.08); }
 html.dark .ring-opacity-5           { --tw-ring-opacity: 1; }
 
-/* ─── Form inputs — global selector (catches Django-rendered and JS-applied inputs) ─── */
+/* ─── Form inputs - global selector (catches Django-rendered and JS-applied inputs) ─── */
 html.dark input:not([type=checkbox]):not([type=radio]):not([type=submit]):not([type=button]):not([type=range]),
 html.dark select,
 html.dark textarea {
@@ -236,7 +236,7 @@ html.dark ::-webkit-scrollbar-track { background: #0a0a0a; }
 html.dark ::-webkit-scrollbar-thumb { background: #1f1f23; border-radius: 4px; }
 html.dark ::-webkit-scrollbar-thumb:hover { background: #444c56; }
 
-/* ─── CodeMirror — theme is toggled via window.QG.cmTheme() in base.html ─── */
+/* ─── CodeMirror - theme is toggled via window.QG.cmTheme() in base.html ─── */
 /* Light mode uses CodeMirror's built-in 'default' theme; dark mode uses 'material-darker'.
    Editors register via window.QG.registerEditor() and re-theme on toggle. No CSS overrides needed. */
 
@@ -272,7 +272,7 @@ html.dark .theme-toggle .icon-moon { display: none; }
 html.dark .theme-toggle .icon-sun  { display: block; }
 
 /* ─── Slate scale (Slice A chip row + asymmetric CTA secondary text) ─── */
-/* bg-slate-900 / text-slate-900 intentionally NOT overridden here — */
+/* bg-slate-900 / text-slate-900 intentionally NOT overridden here - */
 /* the selected DB chip relies on Tailwind dark:bg-white / dark:text-slate-900 */
 /* to invert in dark mode; an override at this level loses to dark: variants */
 /* only by source order, which would silently invert the chip back to dark. */
@@ -362,7 +362,7 @@ html.dark #issues-toc-list a[aria-current="true"] {
 html.dark #index-recommendations summary::after { color: #8b949e; }
 
 
-/* Shortcuts <dialog> — Slice D */
+/* Shortcuts <dialog> - Slice D */
 dialog#qg-shortcuts-dialog {
   max-width: calc(100vw - 2rem);
   width: 28rem;
@@ -388,7 +388,7 @@ html.dark dialog#qg-shortcuts-dialog::backdrop {
   background: rgba(0,0,0,0.65);
 }
 
-/* Mobile nav drawer — Slice D */
+/* Mobile nav drawer - Slice D */
 #qg-mobile-nav a {
   min-height: 44px;
   display: flex;

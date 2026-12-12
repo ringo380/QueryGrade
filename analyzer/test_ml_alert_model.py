@@ -1,7 +1,7 @@
 """
 Tests for the MLAlert model.
 
-Covers the persisted shape only — the alert-creation pipeline
+Covers the persisted shape only - the alert-creation pipeline
 (monitor_models task) and the ack/dismiss views ship in later PRs
 in this stack and have their own test files.
 """

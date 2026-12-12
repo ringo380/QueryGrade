@@ -103,7 +103,7 @@ class SendAlertEmailTests(TestCase):
             alert = self._make_alert()
             sent = send_alert_email(alert)
             self.assertEqual(sent, 2)
-            # Same alert again — both throttled now
+            # Same alert again - both throttled now
             sent_again = send_alert_email(alert)
             self.assertEqual(sent_again, 0)
 

@@ -1,7 +1,7 @@
 """Unit tests for ``SchemaAdvisor`` (issue #6, scope A).
 
 Each insight is exercised against synthetic, in-memory ``LiveSchemaContext``
-fixtures — no database, no introspection. Covers the positive path, the
+fixtures - no database, no introspection. Covers the positive path, the
 negative/suppressed path, and the ``skipped`` path for each of the four
 insight types.
 """

@@ -447,7 +447,7 @@ class TrainingPipelineManager:
     def _generate_model_version(self) -> str:
         """Generate version string for new model.
 
-        A bare timestamp (e.g. "20260521_020730", 15 chars) — no leading "v".
+        A bare timestamp (e.g. "20260521_020730", 15 chars) - no leading "v".
         Display sites render this as `v{version}` (MLModel.__str__, the alert
         templates, model_manager/hybrid_grader logs, rollback messages), so a
         stored leading "v" would double it ("vv..."). The model name is stored

@@ -172,7 +172,7 @@ class Command(BaseCommand):
 
                     if dry_run:
                         self.stdout.write(
-                            f"  [dry-run] {analysis.grade} ({analysis.score:.0f}) — {sql[:70]}"
+                            f"  [dry-run] {analysis.grade} ({analysis.score:.0f}) - {sql[:70]}"
                         )
                         created += 1
                         continue

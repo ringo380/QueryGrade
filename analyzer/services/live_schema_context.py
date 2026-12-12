@@ -4,11 +4,11 @@ A ``LiveSchemaContext`` is a frozen view of:
 
   * tables (with row counts and size estimates)
   * columns
-  * indexes (current state — used for redundancy detection)
+  * indexes (current state - used for redundancy detection)
   * foreign keys
 
 …sourced from a user's connected database via ``DatabaseIntrospector`` and
-cached in Redis (``query_analysis_cache`` backend, 2 hour TTL — same as
+cached in Redis (``query_analysis_cache`` backend, 2 hour TTL - same as
 analysis results) so the IndexRecommender doesn't re-introspect on every
 grade.
 
@@ -270,7 +270,7 @@ def invalidate_live_context(connection_id: int) -> None:
 
 
 def schema_fingerprint(ctx: LiveSchemaContext) -> str:
-    """Stable hash of the schema shape — used as a feature/cache key seed."""
+    """Stable hash of the schema shape - used as a feature/cache key seed."""
     payload = json.dumps(
         {
             n: {

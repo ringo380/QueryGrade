@@ -19,11 +19,11 @@
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2">
         <select id="gradeFilter" onchange="filterQueries()" class="w-full px-3 py-2 border border-gray-300 rounded-md text-sm focus:ring-2 focus:ring-indigo-500 bg-white">
           <option value="">All grades</option>
-          <option value="A">A — Excellent</option>
-          <option value="B">B — Good</option>
-          <option value="C">C — Average</option>
-          <option value="D">D — Poor</option>
-          <option value="F">F — Failing</option>
+          <option value="A">A - Excellent</option>
+          <option value="B">B - Good</option>
+          <option value="C">C - Average</option>
+          <option value="D">D - Poor</option>
+          <option value="F">F - Failing</option>
         </select>
         <select id="databaseFilter" onchange="filterQueries()" class="w-full px-3 py-2 border border-gray-300 rounded-md text-sm focus:ring-2 focus:ring-indigo-500 bg-white">
           <option value="">All databases</option>
@@ -194,7 +194,7 @@
     <a href="?page=1" class="px-3 py-1 rounded border border-gray-300 hover:bg-gray-50">« First</a>
     <a href="?page={{ page_obj.previous_page_number }}" class="px-3 py-1 rounded border border-gray-300 hover:bg-gray-50">‹ Prev</a>
     {% endif %}
-    <span class="text-gray-500">Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }} · {{ page_obj.start_index }}–{{ page_obj.end_index }} of {{ page_obj.paginator.count }}</span>
+    <span class="text-gray-500">Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }} · {{ page_obj.start_index }}-{{ page_obj.end_index }} of {{ page_obj.paginator.count }}</span>
     {% if page_obj.has_next %}
     <a href="?page={{ page_obj.next_page_number }}" class="px-3 py-1 rounded border border-gray-300 hover:bg-gray-50">Next ›</a>
     <a href="?page={{ page_obj.paginator.num_pages }}" class="px-3 py-1 rounded border border-gray-300 hover:bg-gray-50">Last »</a>
@@ -215,7 +215,7 @@
     <p class="mt-2 text-sm text-gray-500 max-w-md mx-auto">Your SQL analysis journey starts here. Grade your first query for instant feedback on performance, best practices, and optimization.</p>
 
     <div class="mt-6 flex flex-wrap items-center justify-center gap-4 text-xs text-gray-600">
-      <span class="inline-flex items-center gap-1">🎯 Letter grades A–F</span>
+      <span class="inline-flex items-center gap-1">🎯 Letter grades A-F</span>
       <span class="inline-flex items-center gap-1">🤖 AI-powered insights</span>
       <span class="inline-flex items-center gap-1">💡 Smart recommendations</span>
     </div>
@@ -243,7 +243,7 @@ function updateBulkActionsBar() {
     exportBtn.disabled = false;
     deleteBtn.disabled = false;
     const compareLabel = compareBtn.querySelector('span:last-child');
-    compareLabel.textContent = count === 1 ? 'Select 1–2 more' : count > 3 ? 'Max 3 to compare' : 'Compare';
+    compareLabel.textContent = count === 1 ? 'Select 1-2 more' : count > 3 ? 'Max 3 to compare' : 'Compare';
     document.querySelectorAll('.history-item').forEach(item => {
       const cb = item.querySelector('.compare-checkbox');
       item.classList.toggle('ring-2', cb && cb.checked);
@@ -288,7 +288,7 @@ function clearSelection() {
 
 function compareSelected() {
   const ids = Array.from(document.querySelectorAll('.compare-checkbox:checked')).map(cb => cb.value);
-  if (ids.length < 2 || ids.length > 3) { showToast('Select 2–3 queries to compare', 'error'); return; }
+  if (ids.length < 2 || ids.length > 3) { showToast('Select 2-3 queries to compare', 'error'); return; }
   const params = new URLSearchParams();
   ids.forEach((id, i) => params.append(`query${i + 1}`, id));
   window.location.href = '{% url "query_compare" %}?' + params.toString();
@@ -482,7 +482,7 @@ function calculateInsights() {
 
   const avg = scores.length ? scores.reduce((a, b) => a + b, 0) / scores.length : 0;
   const avgGrade = avg >= 90 ? 'A' : avg >= 80 ? 'B' : avg >= 70 ? 'C' : avg >= 60 ? 'D' : 'F';
-  document.getElementById('avgGrade').textContent = scores.length ? `${avgGrade} (${avg.toFixed(1)})` : '—';
+  document.getElementById('avgGrade').textContent = scores.length ? `${avgGrade} (${avg.toFixed(1)})` : '-';
 
   const trendEl = document.getElementById('gradeTrend');
   if (scores.length >= 2) {

@@ -95,7 +95,7 @@ def grade_query(request):
                     f"Query created: ID={query.id}, Analysis created: ID={analysis.id}"
                 )
 
-                # Schema-aware index recommendations (issue #7) — only for
+                # Schema-aware index recommendations (issue #7) - only for
                 # authenticated users with a saved connection selected.
                 db_connection = (
                     form.cleaned_data.get("db_connection") if not is_anon else None
@@ -130,7 +130,7 @@ def grade_query(request):
                         analysis.index_recommendations = payload
                         analysis.save(update_fields=["index_recommendations"])
 
-                        # Schema-aware non-index insights (issue #6, scope A) —
+                        # Schema-aware non-index insights (issue #6, scope A) -
                         # reuse the live_schema already built above. Guarded so an
                         # advisor failure never loses the index recs already saved.
                         schema_insight_count = 0
@@ -345,7 +345,7 @@ def grade_query_ajax(request):
     cap, tracks analysis IDs in the session so ``/grade/results/<id>/`` keeps
     working for a "View full report" link, but never redirects.
 
-    Anonymous-only — authenticated users have the full /grade/ flow (which
+    Anonymous-only - authenticated users have the full /grade/ flow (which
     creates UserQueryHistory and runs ML enhancement). Routing auth users
     through this endpoint would create analyses with no UserQueryHistory row,
     which ``grade_results`` then rejects with "permission denied".
