@@ -91,7 +91,7 @@ class MLModelArtifact(models.Model):
     large ensemble/torch artifacts should use object storage rather than this.
 
     A separate table (not a column on ``MLModel``) keeps the common metadata
-    queries light — the blob is fetched only when a caller explicitly loads it.
+    queries light - the blob is fetched only when a caller explicitly loads it.
     """
 
     model = models.OneToOneField(

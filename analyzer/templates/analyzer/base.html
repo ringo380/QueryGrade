@@ -289,7 +289,7 @@
       }
     };
 
-    // CodeMirror theme registry — keeps editors in sync with the global light/dark toggle.
+    // CodeMirror theme registry - keeps editors in sync with the global light/dark toggle.
     // Templates that instantiate CodeMirror should:
     //   theme: window.QG.cmTheme()    // initial theme
     //   window.QG.registerEditor(ed)  // so it follows future toggles
@@ -306,7 +306,7 @@
       window.QG._cmEditors.forEach(ed => {
         try {
           ed.setOption('theme', t);
-          // Defer refresh so the browser repaints before CodeMirror remeasures —
+          // Defer refresh so the browser repaints before CodeMirror remeasures -
           // covers editors that may be in a hidden tab when the toggle fires.
           setTimeout(() => { try { ed.refresh(); } catch (e) {} }, 0);
         } catch (e) {}

@@ -1,7 +1,7 @@
 """End-to-end test: authenticated grade flow with a saved DB connection
 populates ``QueryAnalysis.schema_insights`` and renders the insights panel.
 
-Mirrors ``test_grade_with_live_schema.py`` — mocks the introspector so no real
+Mirrors ``test_grade_with_live_schema.py`` - mocks the introspector so no real
 database or HypoPG is touched (the HypoPG path must always be mocked)."""
 
 from __future__ import annotations

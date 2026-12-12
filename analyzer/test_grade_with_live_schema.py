@@ -86,7 +86,7 @@ class GradeWithLiveSchemaTests(TransactionTestCase):
 
     def _patch_hypopg(self):
         # IndexRecommender._try_hypopg_improvement opens a real DB connection
-        # to PG via DatabaseIntrospector. In tests we don't have one — short-
+        # to PG via DatabaseIntrospector. In tests we don't have one - short-
         # circuit so the heuristic path runs instead.
         return mock.patch(
             "analyzer.services.index_recommender._try_hypopg_improvement",
@@ -152,7 +152,7 @@ class GradeWithLiveSchemaTests(TransactionTestCase):
 
         # GA4 session-flag must be set.
         session = self.client.session
-        # Session pop happens in context_processor on next render — just
+        # Session pop happens in context_processor on next render - just
         # confirm the flag was set during the POST handler.
         self.conn.refresh_from_db()
         self.assertIsNotNone(self.conn.last_used_at)

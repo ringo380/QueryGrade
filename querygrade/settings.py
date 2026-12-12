@@ -107,7 +107,7 @@ DATABASES = {
                 # PostgreSQL connection pooling and performance settings
                 "sslmode": "prefer",
                 "connect_timeout": 10,
-                # Postgres default isolation is already 'read committed' — no need to override.
+                # Postgres default isolation is already 'read committed' - no need to override.
             }
         ),
         "CONN_MAX_AGE": 600,  # Connection pooling - 10 minutes
@@ -234,7 +234,7 @@ STATIC_ROOT = os.path.join(BASE_DIR, "staticfiles")
 
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 
-# Google Analytics 4 — empty disables instrumentation entirely (no script tag rendered).
+# Google Analytics 4 - empty disables instrumentation entirely (no script tag rendered).
 GA4_MEASUREMENT_ID = config("GA4_MEASUREMENT_ID", default="")
 # Measurement Protocol secret for server-side events (Celery tasks, scheduled jobs).
 # Empty disables MP (analyzer.analytics.send_ga4_event becomes a no-op).
@@ -329,12 +329,12 @@ EMAIL_BACKEND = os.environ.get(
     "django.core.mail.backends.console.EmailBackend",  # Development: prints to console
 )
 
-# Anymail / Resend (HTTP API — works through Railway's egress).
+# Anymail / Resend (HTTP API - works through Railway's egress).
 ANYMAIL = {
     "RESEND_API_KEY": os.environ.get("RESEND_API_KEY", ""),
 }
 
-# Legacy SMTP settings — retained for local/alt use, but NOT used in prod
+# Legacy SMTP settings - retained for local/alt use, but NOT used in prod
 # (Railway blocks SMTP egress; see note above).
 EMAIL_HOST = os.environ.get("EMAIL_HOST", "smtp.gmail.com")
 EMAIL_PORT = int(os.environ.get("EMAIL_PORT", "587"))
@@ -350,7 +350,7 @@ DEFAULT_FROM_EMAIL = os.environ.get("DEFAULT_FROM_EMAIL", "noreply@querygrade.co
 
 # ML monitoring alerts (issue #5). Comma-separated recipient list; falls back
 # to DEFAULT_FROM_EMAIL if unset (which means the alert goes back to the same
-# inbox the system sends *from* — useful for staging, sufficient for a small
+# inbox the system sends *from* - useful for staging, sufficient for a small
 # ops team in prod). Set via `railway variables --set "ML_ALERT_RECIPIENTS=..."`.
 ML_ALERT_RECIPIENTS = config("ML_ALERT_RECIPIENTS", default="", cast=Csv())
 
@@ -520,7 +520,7 @@ USE_TZ = True
 
 # Static files optimization. ManifestStaticFilesStorage hashes filenames
 # (e.g. dark-mode.abc123.css) so deploys invalidate browser caches without
-# every user needing a hard-refresh — previous CompressedStaticFilesStorage
+# every user needing a hard-refresh - previous CompressedStaticFilesStorage
 # kept stable URLs and left clients on stale CSS for hours after a deploy.
 # Django 4.2+ uses STORAGES dict; STATICFILES_STORAGE is deprecated.
 STORAGES = {

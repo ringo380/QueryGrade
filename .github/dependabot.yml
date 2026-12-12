@@ -25,7 +25,7 @@ updates:
           - "minor"
           - "patch"
 
-  # Python deps — same cadence, separate group so workflow PRs don't mix with app PRs.
+  # Python deps - same cadence, separate group so workflow PRs don't mix with app PRs.
   - package-ecosystem: "pip"
     directory: "/"
     schedule:

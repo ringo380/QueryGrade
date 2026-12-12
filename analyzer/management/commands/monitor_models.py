@@ -7,7 +7,7 @@ HYBRID_SCORER and persists each surfaced trigger as an MLAlert row.
 
 Intended to be invoked every ~15 min via Celery Beat (see
 `querygrade/celery.py:beat_schedule`). Safe to run by hand at any
-time — the alert_evaluator dedupes against open alerts in the same
+time - the alert_evaluator dedupes against open alerts in the same
 (model, alert_type) raised in the last hour, so manual runs alongside
 the scheduled task won't double up.
 """
@@ -33,5 +33,5 @@ class Command(BaseCommand):
         )
         for alert in created:
             self.stdout.write(
-                f"  [{alert.severity}] {alert.get_alert_type_display()} — {alert.message[:80]}"
+                f"  [{alert.severity}] {alert.get_alert_type_display()} - {alert.message[:80]}"
             )

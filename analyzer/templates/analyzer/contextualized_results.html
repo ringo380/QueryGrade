@@ -36,7 +36,7 @@
         <div><dt class="text-gray-500">Tables</dt><dd class="mt-0.5 font-medium text-gray-900">{{ query.table_count }}</dd></div>
         <div><dt class="text-gray-500">Joins</dt><dd class="mt-0.5 font-medium text-gray-900">{{ query.join_count }}</dd></div>
         <div><dt class="text-gray-500">Complexity</dt><dd class="mt-0.5 font-medium text-gray-900">{{ query.estimated_complexity }}/100</dd></div>
-        <div><dt class="text-gray-500">Analysis time</dt><dd class="mt-0.5 font-medium text-gray-900">{% if analysis.execution_time_ms %}{{ analysis.execution_time_ms }}ms{% else %}—{% endif %}</dd></div>
+        <div><dt class="text-gray-500">Analysis time</dt><dd class="mt-0.5 font-medium text-gray-900">{% if analysis.execution_time_ms %}{{ analysis.execution_time_ms }}ms{% else %}-{% endif %}</dd></div>
         <div><dt class="text-gray-500">Issues</dt><dd class="mt-0.5 font-medium text-gray-900">{{ analysis.issues_found|length }}</dd></div>
       </dl>
     </div>

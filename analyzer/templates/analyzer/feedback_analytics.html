@@ -101,9 +101,9 @@
             <td class="px-4 py-2">
               {% if feedback.would_recommend %}<span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-emerald-100 text-emerald-700">Yes</span>
               {% elif feedback.would_recommend == False %}<span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-red-100 text-red-700">No</span>
-              {% else %}<span class="text-gray-400 text-xs">—</span>{% endif %}
+              {% else %}<span class="text-gray-400 text-xs">-</span>{% endif %}
             </td>
-            <td class="px-4 py-2 text-gray-700 text-xs max-w-xs truncate">{{ feedback.suggestions|default:"—"|truncatechars:80 }}</td>
+            <td class="px-4 py-2 text-gray-700 text-xs max-w-xs truncate">{{ feedback.suggestions|default:"-"|truncatechars:80 }}</td>
             <td class="px-4 py-2 text-xs text-gray-500">{{ feedback.created_at|timesince }} ago</td>
           </tr>
           {% endfor %}

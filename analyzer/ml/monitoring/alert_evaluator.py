@@ -50,13 +50,13 @@ URGENCY_TO_SEVERITY = {
 
 UNRESOLVED_STATUSES = ("OPEN", "ACKNOWLEDGED")
 # After an alert is RESOLVED/FALSE_POSITIVE, wait this long before re-alerting
-# the same (model, alert_type) — so resolving a persistent-condition alert
+# the same (model, alert_type) - so resolving a persistent-condition alert
 # doesn't respawn it on the very next monitoring tick.
 RESOLVE_COOLDOWN = timedelta(hours=6)
 
 
 def _serialize_evidence(evidence: dict) -> dict:
-    """RetrainingTrigger.evidence can contain dataclass values — coerce to JSON-safe."""
+    """RetrainingTrigger.evidence can contain dataclass values - coerce to JSON-safe."""
     safe = {}
     for key, value in (evidence or {}).items():
         if is_dataclass(value):
@@ -94,7 +94,7 @@ def _should_suppress_alert(model: MLModel, alert_type: str) -> bool:
     """Whether to skip creating a new alert for this (model, alert_type).
 
     Caps pile-up at one live alert per type: an unresolved alert (OPEN or
-    ACKNOWLEDGED) suppresses new ones **regardless of age** — it already
+    ACKNOWLEDGED) suppresses new ones **regardless of age** - it already
     represents the live condition until an operator triages it. After the
     alert is RESOLVED/FALSE_POSITIVE, a RESOLVE_COOLDOWN keeps a persistent
     condition from immediately respawning on the next tick (uses
@@ -123,7 +123,7 @@ def trigger_to_alert(trigger: RetrainingTrigger, model: MLModel) -> Optional[MLA
 
     if alert_type is None:
         logger.warning(
-            "Unmapped trigger reason %s — skipping alert creation", trigger.reason
+            "Unmapped trigger reason %s - skipping alert creation", trigger.reason
         )
         return None
 
@@ -159,12 +159,12 @@ def run_evaluation() -> Tuple[List[MLAlert], int]:
     return the new alerts.
 
     Returns (created_alerts, skipped_count). The skipped count tracks how
-    many triggers were deduped against a recent open alert — useful for
+    many triggers were deduped against a recent open alert - useful for
     monitoring task logging without leaking warnings on every healthy run.
 
     Email delivery is best-effort: the MLAlert row is persisted first, then
     the notifier is called. Mail failures are logged but don't fail the
-    evaluation — the alert is still visible in the dashboard / admin.
+    evaluation - the alert is still visible in the dashboard / admin.
     """
     # Import here so settings/email backend init happens at call time, not
     # at module import (matters for test isolation + the worker startup path).

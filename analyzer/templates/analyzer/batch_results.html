@@ -74,7 +74,7 @@
               {% elif issue.severity == 'medium' %}border-amber-500 bg-amber-50
               {% else %}border-sky-500 bg-sky-50{% endif %}">
               <span class="font-semibold text-gray-900">{{ issue.type|title }}</span>
-              <span class="text-gray-600">— {{ issue.description|truncatechars:80 }}</span>
+              <span class="text-gray-600">- {{ issue.description|truncatechars:80 }}</span>
             </li>
             {% endfor %}
             {% if result.analysis.issues_found|length > 4 %}<li class="text-xs text-gray-400">+{{ result.analysis.issues_found|length|add:"-4" }} more</li>{% endif %}
@@ -89,7 +89,7 @@
             {% for rec in result.analysis.recommendations|slice:":4" %}
             <li class="rounded border border-gray-200 px-2 py-1">
               <span class="font-semibold text-gray-900">{{ rec.type|title }}</span>
-              <span class="text-gray-600">— {{ rec.description|truncatechars:80 }}</span>
+              <span class="text-gray-600">- {{ rec.description|truncatechars:80 }}</span>
             </li>
             {% endfor %}
             {% if result.analysis.recommendations|length > 4 %}<li class="text-xs text-gray-400">+{{ result.analysis.recommendations|length|add:"-4" }} more</li>{% endif %}

@@ -20,7 +20,7 @@ Review and triage this alert:
 {{ alert_url }}
 
 ──────────────────────────────────────────────────────────────────────
-QueryGrade ML monitoring — issue #5
+QueryGrade ML monitoring - issue #5
 
 Further alerts of this same type for this same model will be suppressed
 for 4 hours per recipient to avoid pager-bombing on a flapping detector.

@@ -2,11 +2,11 @@
 
 Pipeline
 --------
-1. **Candidate generation** — parse the query (sqlparse) to find columns
+1. **Candidate generation** - parse the query (sqlparse) to find columns
    used in equality predicates, range predicates, JOIN ON clauses, and
    ORDER BY / GROUP BY. Each (table, [columns]) tuple is a candidate.
 
-2. **Redundancy filter** — compare each candidate against the live schema's
+2. **Redundancy filter** - compare each candidate against the live schema's
    existing indexes. Mark exact matches (``REDUNDANT_EXACT``) and prefix-
    subsumed candidates (``REDUNDANT_SUBSUMED``). Subsumed candidates are
    dropped; exact matches are returned with the redundancy badge so the
@@ -23,10 +23,10 @@ Pipeline
      for range, 0.5 for ORDER BY without filter). Confidence = ``MEDIUM``
      when row count is known, ``LOW`` otherwise.
 
-4. **Ranking** — sort by ``estimated_improvement_pct × confidence_weight``
+4. **Ranking** - sort by ``estimated_improvement_pct × confidence_weight``
    and cap at 5.
 
-5. **Script generation** — emit DB-specific CREATE INDEX DDL via
+5. **Script generation** - emit DB-specific CREATE INDEX DDL via
    ``index_script_generator``.
 
 The recommender is intentionally tolerant: if any step fails (parser
@@ -476,7 +476,7 @@ class IndexRecommender:
                     if self.engine == "postgresql" and self.connection is not None:
                         advisories.append(
                             "HypoPG is not installed on this PostgreSQL "
-                            "database — falling back to heuristic estimates. "
+                            "database - falling back to heuristic estimates. "
                             "Install with `CREATE EXTENSION hypopg;` for "
                             "EXPLAIN-grounded predictions."
                         )

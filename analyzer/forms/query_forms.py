@@ -73,7 +73,7 @@ class QueryGradeForm(forms.Form):
     db_connection = forms.ModelChoiceField(
         queryset=None,
         required=False,
-        empty_label="(none — text-only analysis)",
+        empty_label="(none - text-only analysis)",
         label="Database connection",
         help_text=(
             "Optional. Select a saved connection for schema-aware index "

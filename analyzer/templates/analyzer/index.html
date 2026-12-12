@@ -31,9 +31,9 @@
     <a href="{% url 'grade_query' %}" class="block bg-white rounded-lg border border-gray-200 p-6 hover:border-indigo-300 hover:shadow-sm transition lg:col-span-2 ring-1 ring-indigo-100 bg-gradient-to-br from-indigo-50 to-white">
       <div class="text-2xl mb-2">🎯</div>
       <h2 class="text-xl font-semibold text-gray-900">SQL Query Grader</h2>
-      <p class="mt-2 text-sm text-gray-600">Paste a query and get a letter grade (A–F) with specific optimization recommendations.</p>
+      <p class="mt-2 text-sm text-gray-600">Paste a query and get a letter grade (A-F) with specific optimization recommendations.</p>
       <ul class="mt-4 grid grid-cols-2 gap-1 text-xs text-gray-500">
-        <li>✓ Letter grades (A–F)</li>
+        <li>✓ Letter grades (A-F)</li>
         <li>✓ Performance analysis</li>
         <li>✓ Improvement tips</li>
         <li>✓ Query history</li>
@@ -146,7 +146,7 @@ if (document.getElementById('uploadForm')) {
   <section class="bg-white dark:bg-[#111113] rounded-xl border border-indigo-200 dark:border-indigo-900 p-8 text-center space-y-4 shadow-sm">
     <div class="text-4xl">🚀</div>
     <h2 class="font-mono text-2xl font-semibold text-gray-900 dark:text-white">You've used all {{ trial_cap }} free trials</h2>
-    <p class="text-gray-600 dark:text-gray-300 max-w-xl mx-auto">Create a free account to keep grading queries — plus unlock AI rewrite suggestions, personalized feedback, query history, and saved reports.</p>
+    <p class="text-gray-600 dark:text-gray-300 max-w-xl mx-auto">Create a free account to keep grading queries - plus unlock AI rewrite suggestions, personalized feedback, query history, and saved reports.</p>
     <div class="flex flex-col items-center gap-3 pt-2">
       <a href="{% url 'register' %}"
          class="inline-flex items-center justify-center px-6 py-3 bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-offset-[#0a0a0a] focus-visible:ring-emerald-500 min-h-[44px]">
@@ -161,7 +161,7 @@ if (document.getElementById('uploadForm')) {
   <section class="bg-white dark:bg-[#111113] rounded-xl border border-gray-200 dark:border-[#1f1f23] shadow-sm p-6 sm:p-8">
     <form id="inlineGradeForm" class="space-y-4" novalidate>
       {% csrf_token %}
-      {# DB engine chips (radio group, roving tabindex) — replaces the old <details> picker #}
+      {# DB engine chips (radio group, roving tabindex) - replaces the old <details> picker #}
       <div role="radiogroup" aria-label="Database engine for analysis" id="dbChipRow"
            class="flex gap-2 overflow-x-auto snap-x snap-mandatory pb-1 -mx-1 px-1">
         {% for value, label in grade_form.database_type.field.choices %}
@@ -209,7 +209,7 @@ if (document.getElementById('uploadForm')) {
     </form>
   </section>
 
-  {# Loading panel (honest copy — no fake multi-stage progress) #}
+  {# Loading panel (honest copy - no fake multi-stage progress) #}
   <section id="loadingPanel" role="status" aria-live="polite" aria-busy="true"
            class="hidden bg-white dark:bg-[#111113] rounded-xl border border-gray-200 dark:border-[#1f1f23] shadow-sm p-6">
     <p id="loadingLabel" class="text-sm font-medium text-gray-700 dark:text-gray-200">Analyzing your query…</p>
@@ -230,13 +230,13 @@ if (document.getElementById('uploadForm')) {
       <div class="bg-white dark:bg-[#111113] rounded-lg border border-gray-200 dark:border-[#1f1f23] p-5">
         <div class="text-2xl">📐</div>
         <h3 class="mt-2 font-semibold text-gray-900 dark:text-white">Rule-based grading</h3>
-        <p class="mt-1.5 text-sm text-gray-600 dark:text-gray-300">Nine specialized analyzers (SELECT, JOIN, WHERE, indexing, subqueries, ORDER BY, GROUP BY, plus MySQL- and PostgreSQL-specific patterns) detect <strong>18+ issue types</strong> and emit <strong>27+ recommendation types</strong>. Output is a letter grade A–F with a 0–100 score.</p>
+        <p class="mt-1.5 text-sm text-gray-600 dark:text-gray-300">Nine specialized analyzers (SELECT, JOIN, WHERE, indexing, subqueries, ORDER BY, GROUP BY, plus MySQL- and PostgreSQL-specific patterns) detect <strong>18+ issue types</strong> and emit <strong>27+ recommendation types</strong>. Output is a letter grade A-F with a 0-100 score.</p>
       </div>
 
       <div class="bg-white dark:bg-[#111113] rounded-lg border border-gray-200 dark:border-[#1f1f23] p-5">
         <div class="text-2xl">🤖</div>
         <h3 class="mt-2 font-semibold text-gray-900 dark:text-white">ML-powered refinement</h3>
-        <p class="mt-1.5 text-sm text-gray-600 dark:text-gray-300">A hybrid model trained on curated query corpora and user feedback weights the rule-based score. When the model is confident, its prediction nudges the final grade so it reflects how queries actually perform — not just how strict our rules are.</p>
+        <p class="mt-1.5 text-sm text-gray-600 dark:text-gray-300">A hybrid model trained on curated query corpora and user feedback weights the rule-based score. When the model is confident, its prediction nudges the final grade so it reflects how queries actually perform - not just how strict our rules are.</p>
       </div>
 
       <div class="bg-white dark:bg-[#111113] rounded-lg border border-gray-200 dark:border-[#1f1f23] p-5">
@@ -251,7 +251,7 @@ if (document.getElementById('uploadForm')) {
   {% endif %}
 </div>
 
-{# CodeMirror — match the /grade/ editor experience #}
+{# CodeMirror - match the /grade/ editor experience #}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/sql/sql.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/addon/hint/show-hint.min.js"></script>
@@ -260,7 +260,7 @@ if (document.getElementById('uploadForm')) {
 <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/addon/edit/closebrackets.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/addon/display/placeholder.min.js"></script>
 
-{# Inline JS — keeps things self-contained; no new static file. #}
+{# Inline JS - keeps things self-contained; no new static file. #}
 <script>
 (function() {
   const form = document.getElementById('inlineGradeForm');
@@ -304,7 +304,7 @@ if (document.getElementById('uploadForm')) {
         }
       }
     });
-    // Keep the underlying textarea in sync — `new FormData(form)` reads from it.
+    // Keep the underlying textarea in sync - `new FormData(form)` reads from it.
     sqlEditor.on('change', () => sqlEditor.save());
     sqlEditor.on('inputRead', (cm, e) => {
       if (e.text[0].match(/\w/) || e.text[0] === '.') cm.showHint();
@@ -442,7 +442,7 @@ if (document.getElementById('uploadForm')) {
   function renderResult(d) {
     const grade = (d.grade || 'F').toUpperCase();
     const theme = GRADE_THEME[grade] || GRADE_THEME.F;
-    const issuesHtml = (d.issues_found || []).map(renderIssue).join('') || `<li class="text-sm text-gray-500">No issues detected — nice work.</li>`;
+    const issuesHtml = (d.issues_found || []).map(renderIssue).join('') || `<li class="text-sm text-gray-500">No issues detected - nice work.</li>`;
     const recsHtml = (d.recommendations || []).map(renderRec).join('') || `<li class="text-sm text-gray-500">No further recommendations.</li>`;
     const score = typeof d.score === 'number' ? d.score.toFixed(1) : d.score;
     const upgradeHtml = d.show_upgrade_cta
@@ -465,7 +465,7 @@ if (document.getElementById('uploadForm')) {
         <div class="flex-1">
           <h2 class="text-lg font-semibold text-gray-900 dark:text-white">Summary</h2>
           <dl class="mt-3 grid grid-cols-2 sm:grid-cols-3 gap-3 text-sm">
-            <div><dt class="text-gray-500">Query type</dt><dd class="mt-0.5 font-medium text-gray-900 dark:text-white">${escapeHtml(d.query_type || '—')}</dd></div>
+            <div><dt class="text-gray-500">Query type</dt><dd class="mt-0.5 font-medium text-gray-900 dark:text-white">${escapeHtml(d.query_type || '-')}</dd></div>
             <div><dt class="text-gray-500">Complexity</dt><dd class="mt-0.5 font-medium text-gray-900 dark:text-white">${escapeHtml(d.complexity)}/100</dd></div>
             <div><dt class="text-gray-500">Tables</dt><dd class="mt-0.5 font-medium text-gray-900 dark:text-white">${escapeHtml(d.table_count)}</dd></div>
             <div><dt class="text-gray-500">Joins</dt><dd class="mt-0.5 font-medium text-gray-900 dark:text-white">${escapeHtml(d.join_count)}</dd></div>
@@ -529,7 +529,7 @@ if (document.getElementById('uploadForm')) {
       <section class="bg-white dark:bg-[#111113] rounded-xl border border-indigo-200 dark:border-indigo-900 p-8 text-center space-y-4 shadow-sm">
         <div class="text-4xl">🚀</div>
         <h2 class="font-mono text-2xl font-semibold text-gray-900 dark:text-white">You've used all ${d.cap} free trials</h2>
-        <p class="text-gray-600 dark:text-gray-300 max-w-xl mx-auto">Create a free account to keep grading queries — plus unlock AI rewrite suggestions, personalized feedback, query history, and saved reports.</p>
+        <p class="text-gray-600 dark:text-gray-300 max-w-xl mx-auto">Create a free account to keep grading queries - plus unlock AI rewrite suggestions, personalized feedback, query history, and saved reports.</p>
         <div class="flex flex-col items-center gap-3 pt-2">
           <a href="${escapeHtml(d.register_url)}"
              class="inline-flex items-center justify-center px-6 py-3 bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold rounded-md min-h-[44px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-offset-[#0a0a0a] focus-visible:ring-emerald-500">
@@ -542,7 +542,7 @@ if (document.getElementById('uploadForm')) {
     resultPanel.classList.remove('hidden');
     formLocked = true;
     submitBtn.disabled = true;
-    // One-shot per session — also gates against duplicate emits if the user later
+    // One-shot per session - also gates against duplicate emits if the user later
     // hits the legacy /grade/ POST exhausted branch (which fires server-side).
     try {
       if (!sessionStorage.getItem('qg_trial_exhausted_fired')) {
@@ -630,7 +630,7 @@ if (document.getElementById('uploadForm')) {
       finishStaged();
       showToast('Network error. Please try again.', 'error');
     } finally {
-      // Don't re-enable if renderExhausted locked the form — the trial is over.
+      // Don't re-enable if renderExhausted locked the form - the trial is over.
       if (!formLocked) submitBtn.disabled = false;
     }
   }

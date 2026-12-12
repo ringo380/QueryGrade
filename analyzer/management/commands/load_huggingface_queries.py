@@ -2,7 +2,7 @@
 Pull SQL queries from a HuggingFace dataset, score via the rule-based grader,
 and seed TrainingData.
 
-HF datasets are nearly all NL-to-SQL corpora — no public dataset has the
+HF datasets are nearly all NL-to-SQL corpora - no public dataset has the
 performance grades QueryGrade trains against. We use them as a *query corpus*
 for shape coverage: rule-based scoring becomes the synthetic label, and the
 sample weight is kept low so real user feedback dominates training.
@@ -29,7 +29,7 @@ from analyzer.models import TrainingData
 logger = logging.getLogger(__name__)
 
 # Default candidates (lamini/spider_text_to_sql ~10k,
-# lamini/bird_spider_train_text_to_sql 10k–100k, VPCSinfo/odoo-sql-query-dataset).
+# lamini/bird_spider_train_text_to_sql 10k-100k, VPCSinfo/odoo-sql-query-dataset).
 DEFAULT_DATASET = "lamini/spider_text_to_sql"
 DEFAULT_SPLIT = "train"
 DEFAULT_COLUMN = "output"  # lamini/spider uses {input, output}; output is the SQL
@@ -195,7 +195,7 @@ class Command(BaseCommand):
                         if created < 10:
                             self.stdout.write(
                                 f"  [dry-run] {analysis.grade} ({analysis.score:.0f}) "
-                                f"— {sql[:80]}"
+                                f"- {sql[:80]}"
                             )
                         created += 1
                         continue

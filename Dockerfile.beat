@@ -1,4 +1,4 @@
-# Celery Beat scheduler. Lightweight — beat only emits scheduled tasks; the
+# Celery Beat scheduler. Lightweight - beat only emits scheduled tasks; the
 # worker (Dockerfile.worker) executes them. So this image deliberately uses
 # the slim prod deps set (no torch/tensorflow/transformers), keeping the
 # beat service cheap and fast to redeploy.

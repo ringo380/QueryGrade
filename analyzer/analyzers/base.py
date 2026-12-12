@@ -212,7 +212,7 @@ class QueryGrader:
         if query.query_type not in ("SELECT", "UNKNOWN"):
             context.performance_notes.append(
                 f"Analysis is optimized for SELECT queries. {query.query_type} statements "
-                f"receive structural checks only — DML/DDL-specific recommendations are limited."
+                f"receive structural checks only - DML/DDL-specific recommendations are limited."
             )
 
         # Run all analyzers in sequence

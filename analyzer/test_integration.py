@@ -214,7 +214,7 @@ class QueryGradingIntegrationTestCase(TransactionTestCase):
     def test_authentication_required(self):
         """Test that authentication is required for protected pages.
 
-        Note: the grade form itself is no longer login-gated — anonymous users
+        Note: the grade form itself is no longer login-gated - anonymous users
         can grade up to ANON_TRIAL_CAP queries per session. Pages that remain
         login-gated are the user-scoped ones (history, account, connections).
         """
@@ -384,6 +384,6 @@ class QueryGradingIntegrationTestCase(TransactionTestCase):
         self.assertContains(results_response, analysis.grade)
         self.assertContains(results_response, f"{analysis.score:.1f}")
 
-        # History page formatting — assert grade letter appears for this row
+        # History page formatting - assert grade letter appears for this row
         history_response = self.client.get(reverse("query_history"))
         self.assertContains(history_response, analysis.grade)

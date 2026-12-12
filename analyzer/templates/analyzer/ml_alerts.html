@@ -39,7 +39,7 @@
         {% elif fpr.fpr_pct <= 5 %}text-emerald-600 dark:text-emerald-400
         {% elif fpr.fpr_pct <= 15 %}text-amber-600 dark:text-amber-400
         {% else %}text-red-600 dark:text-red-400{% endif %}">
-        {% if fpr.fpr_pct is None %}—{% else %}{{ fpr.fpr_pct|floatformat:1 }}%{% endif %}
+        {% if fpr.fpr_pct is None %}-{% else %}{{ fpr.fpr_pct|floatformat:1 }}%{% endif %}
       </div>
       <div class="text-xs text-gray-500 mt-1">
         {{ fpr.fp_count }} false positive · {{ fpr.resolved_count }} resolved
@@ -138,7 +138,7 @@
               </form>
               <form method="post" action="{% url 'ml_alert_false_positive' alert.id %}" class="inline">
                 {% csrf_token %}
-                <button class="text-xs px-2 py-1 bg-gray-500 text-white rounded hover:bg-gray-600" title="Mark as false positive — feeds the FPR widget">FP</button>
+                <button class="text-xs px-2 py-1 bg-gray-500 text-white rounded hover:bg-gray-600" title="Mark as false positive - feeds the FPR widget">FP</button>
               </form>
             {% endif %}
             {% if alert.model_can_rollback %}

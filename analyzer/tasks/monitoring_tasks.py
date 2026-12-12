@@ -31,7 +31,7 @@ def monitor_ml_models() -> Dict[str, Any]:
             "timestamp": timezone.now().isoformat(),
         }
     except Exception as exc:
-        # Never let monitoring failures take down the beat worker — log and
+        # Never let monitoring failures take down the beat worker - log and
         # return a structured error. Persistent failures will themselves
         # eventually surface as ops-visible behavior (e.g., zero alerts over
         # many days), and the worker logs carry the trace.

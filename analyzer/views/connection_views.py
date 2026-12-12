@@ -8,7 +8,7 @@ Routes (mounted in ``analyzer/urls.py``):
     /connections/<id>/test/       connection_test  (POST, JSON)
 
 A successful test pings the database via ``DatabaseIntrospector.test_connection``
-without persisting anything new — used as a sanity check before saving a
+without persisting anything new - used as a sanity check before saving a
 profile and before running the IndexRecommender pipeline.
 """
 

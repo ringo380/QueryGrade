@@ -95,7 +95,7 @@ def _set_status(
 @user_passes_test(_is_staff_or_superuser)
 @require_POST
 def ack_alert(request, alert_id: int):
-    """Acknowledge an OPEN alert — operator has seen it but it's not yet
+    """Acknowledge an OPEN alert - operator has seen it but it's not yet
     resolved. Idempotent for already-ACKNOWLEDGED alerts."""
     alert = get_object_or_404(MLAlert, pk=alert_id)
     if alert.status == "OPEN":
@@ -112,7 +112,7 @@ def ack_alert(request, alert_id: int):
 @user_passes_test(_is_staff_or_superuser)
 @require_POST
 def dismiss_alert(request, alert_id: int):
-    """Resolve an alert — operator confirms it's been handled. Captures
+    """Resolve an alert - operator confirms it's been handled. Captures
     optional `resolution` text from the form for audit."""
     alert = get_object_or_404(MLAlert, pk=alert_id)
     if alert.is_terminal:
